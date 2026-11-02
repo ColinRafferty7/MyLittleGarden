@@ -1,25 +1,59 @@
+using System.Runtime.ConstrainedExecution;
 using UnityEngine;
 
 public class PlayerInput : MonoBehaviour
 {
+    public enum InputState
+    {
+        Overworld,
+        Menu
+    }
+
     private PlayerMovement movement;
 
     [SerializeField] private CameraController camera;
-    
+    [SerializeField] private PlayerInteraction playerInteraction;
+    private PlayerInventory inventory;
+    private InputState state = InputState.Overworld;
+
     void Awake()
     {
         movement = GetComponent<PlayerMovement>();
+        playerInteraction = GetComponent<PlayerInteraction>();
+        inventory = GetComponent<PlayerInventory>();
     }
 
     // Update is called once per frame
     void Update()
     {
-        float hor = Input.GetAxisRaw("Horizontal");
-        float ver = Input.GetAxisRaw("Vertical");
+        if (state == InputState.Overworld)
+        {
+            float hor = Input.GetAxisRaw("Horizontal");
+            float ver = Input.GetAxisRaw("Vertical");
 
-        movement.PassInput(new Vector2(hor, ver));
+            movement.PassInput(new Vector2(hor, ver));
 
-        ReadMouseInput();
+            ReadMouseInput();
+            ReadInteractions();
+            ReadInventorySwitching();
+        }
+
+        if (Input.GetKeyDown(KeyCode.Tab))
+        {
+            inventory.ToggleInventory();
+            switch (state)
+            {
+                case InputState.Overworld:
+                    state = InputState.Menu;
+                    Cursor.lockState = CursorLockMode.Confined;
+                    movement.PassInput(new Vector2(0f, 0f));
+                    break;
+                case InputState.Menu:
+                    state = InputState.Overworld;
+                    Cursor.lockState = CursorLockMode.Locked;
+                    break;
+            }
+        }
     }
 
     private void ReadMouseInput()
@@ -28,5 +62,42 @@ public class PlayerInput : MonoBehaviour
         float ver = Input.GetAxisRaw("Mouse Y");
 
         camera.PassInput(new Vector2(hor, ver));
+    }
+
+    private void ReadInteractions()
+    {
+        IInteractive interactable = camera.GetInteraction();
+
+        playerInteraction.View(interactable);
+
+        if (Input.GetMouseButtonDown(1))
+        {
+            playerInteraction.Interact();
+        }
+    }
+
+    private void ReadInventorySwitching()
+    {
+        if (Input.GetKeyDown(KeyCode.Alpha1))
+        {
+            inventory.SetInventoryItem(0);
+        }
+        if (Input.GetKeyDown(KeyCode.Alpha2))
+        {
+            inventory.SetInventoryItem(1);
+        }
+        if (Input.GetKeyDown(KeyCode.Alpha3))
+        {
+            inventory.SetInventoryItem(2);
+        }
+
+        if (Input.mouseScrollDelta.y > 0f)
+        {
+            inventory.ChangeInventoryItem(1);
+        }
+        if (Input.mouseScrollDelta.y < 0f)
+        {
+            inventory.ChangeInventoryItem(-1);
+        }
     }
 }

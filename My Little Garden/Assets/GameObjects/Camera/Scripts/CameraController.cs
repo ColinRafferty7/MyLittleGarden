@@ -15,8 +15,21 @@ public class CameraController : MonoBehaviour
     public void PassInput(Vector2 input)
     {
         //transform.RotateAround(target.position, Vector3.up, input.x * sensitivity);
-        target.RotateAround(target.position, Vector3.up, input.x * sensitivity);
+        transform.RotateAround(target.position, Vector3.up, input.x * sensitivity);
 
-        transform.RotateAround(target.position + offset, target.right, -input.y * sensitivity);
+        target.RotateAround(target.position, target.right, -input.y * sensitivity);
+    }
+
+    public IInteractive GetInteraction()
+    {
+        if (Physics.Raycast(target.position, target.forward, out RaycastHit hit, 2f))
+        {
+            if (hit.collider.gameObject.TryGetComponent<IInteractive>(out var interactive))
+            {
+                return interactive;
+            }
+        }
+
+        return null;
     }
 }
