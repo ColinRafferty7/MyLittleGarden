@@ -47,7 +47,7 @@ public class Planter : MonoBehaviour, IInteractive
         }
     }
 
-    public void Interact(ItemOld item)
+    public void Interact(Item item)
     {
         switch (item)
         {

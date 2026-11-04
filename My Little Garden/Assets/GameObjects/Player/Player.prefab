@@ -238,6 +238,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a63ca082903f683419489bafde06ec4e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerInteraction
+  inventory: {fileID: 0}
+  interactionPopup: {fileID: 0}
 --- !u!114 &5261444551956959352
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -250,13 +252,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9729e5eadd464594cafd247f1a01b9d0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerInventory
-  inventory:
-  - {fileID: 798304901495595511}
-  - {fileID: 7522159004034224610}
-  - {fileID: 9142457286307724917}
-  - {fileID: 2896381526166891477}
-  hotbar: []
-  hotbarUI: {fileID: 3222438031415700663, guid: 5884a91dc14b4af4ea9c2ee944ad9aa8, type: 3}
+  uiAnim: {fileID: 0}
+  menus: []
+  InventoryCard: {fileID: 0}
 --- !u!1 &9174263931753155894
 GameObject:
   m_ObjectHideFlags: 0
@@ -469,35 +467,13 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: ca1641f3c548c9e4c812054fcebc7712, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 8406480738425475134}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: ca1641f3c548c9e4c812054fcebc7712, type: 3}
 --- !u!4 &27011395449617229 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: ca1641f3c548c9e4c812054fcebc7712, type: 3}
   m_PrefabInstance: {fileID: 564445039725649062}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &798304901495595511 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: ca1641f3c548c9e4c812054fcebc7712, type: 3}
-  m_PrefabInstance: {fileID: 564445039725649062}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &8406480738425475134
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 798304901495595511}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a46798af6045b074ca005f6433dd4c16, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Trowel
-  Name: Trowel
-  Icon: {fileID: 21300000, guid: 1a34a588dd4db2544bf35fd741b18686, type: 3}
 --- !u!1001 &2662588863589078660
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -573,36 +549,13 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: e46a45f3761f9b64f8b305c165e47d9e, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 7687906272285229748}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: e46a45f3761f9b64f8b305c165e47d9e, type: 3}
 --- !u!4 &2556306310318403951 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: e46a45f3761f9b64f8b305c165e47d9e, type: 3}
   m_PrefabInstance: {fileID: 2662588863589078660}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &2896381526166891477 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: e46a45f3761f9b64f8b305c165e47d9e, type: 3}
-  m_PrefabInstance: {fileID: 2662588863589078660}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &7687906272285229748
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2896381526166891477}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 960876bc2c38872418d4254903eaadac, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Seed
-  Name: Cucumber Seeds
-  Icon: {fileID: 21300000, guid: e2b29714be8784e4f85936e1f1fbf6b1, type: 3}
-  PlantPrefab: {fileID: 8638727169038189176, guid: 7cc21f21e59925e4b88610248708075d, type: 3}
 --- !u!1001 &7252336998977531059
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -678,36 +631,13 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: e46a45f3761f9b64f8b305c165e47d9e, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 3535304714061770938}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: e46a45f3761f9b64f8b305c165e47d9e, type: 3}
 --- !u!4 &7147146011038124888 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: e46a45f3761f9b64f8b305c165e47d9e, type: 3}
   m_PrefabInstance: {fileID: 7252336998977531059}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &7522159004034224610 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: e46a45f3761f9b64f8b305c165e47d9e, type: 3}
-  m_PrefabInstance: {fileID: 7252336998977531059}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &3535304714061770938
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7522159004034224610}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 960876bc2c38872418d4254903eaadac, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Seed
-  Name: Tomato Seeds
-  Icon: {fileID: 21300000, guid: e2b29714be8784e4f85936e1f1fbf6b1, type: 3}
-  PlantPrefab: {fileID: 8638727169038189176, guid: b1a2491bc09254145813091b3f282ddb, type: 3}
 --- !u!1001 &8224102503684277028
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -778,7 +708,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: fc9908ede897f2543a85a72d83aeef08, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -790,9 +720,6 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: fc9908ede897f2543a85a72d83aeef08, type: 3}
       insertIndex: -1
       addedObject: {fileID: 6642405779799683918}
-    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: fc9908ede897f2543a85a72d83aeef08, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 2659460757909384123}
   m_SourcePrefab: {fileID: 100100000, guid: fc9908ede897f2543a85a72d83aeef08, type: 3}
 --- !u!4 &8478968417154360527 stripped
 Transform:
@@ -826,22 +753,6 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
---- !u!114 &2659460757909384123
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 9142457286307724917}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6f7aa1bcd6b83fc49bb2b791d0b5918b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::WateringCan
-  Name: Watering Can
-  Icon: {fileID: 21300000, guid: bb36ccbb26022cc438f876b501014978, type: 3}
-  anim: {fileID: 6642405779799683918}
-  particles: {fileID: 8088760219645167483}
 --- !u!1001 &8619797452256509111
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1030,10 +941,5 @@ PrefabInstance:
 --- !u!4 &2290035135764324199 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 7518894604686828496, guid: 01b917822ee6a5d40bc7ed5b81cea0be, type: 3}
-  m_PrefabInstance: {fileID: 8619797452256509111}
-  m_PrefabAsset: {fileID: 0}
---- !u!198 &8088760219645167483 stripped
-ParticleSystem:
-  m_CorrespondingSourceObject: {fileID: 567067129284803532, guid: 01b917822ee6a5d40bc7ed5b81cea0be, type: 3}
   m_PrefabInstance: {fileID: 8619797452256509111}
   m_PrefabAsset: {fileID: 0}

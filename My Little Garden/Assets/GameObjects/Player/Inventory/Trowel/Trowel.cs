@@ -1,11 +1,6 @@
 using UnityEngine;
 
-public class Trowel : ItemOld
+public class Trowel : Item
 {
-    [SerializeField] private Animator anim;
-
-    public override void Use()
-    {
-        anim.SetTrigger("Use");
-    }
+    
 }

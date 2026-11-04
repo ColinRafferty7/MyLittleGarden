@@ -38,6 +38,6 @@ public class PlayerInteraction : MonoBehaviour
         }
 
         currentInteractable.Interact(inventory.GetActiveItem());
-        inventory.GetActiveItem().Use();
+        //inventory.GetActiveItem().Use();
     }
 }

@@ -4,8 +4,8 @@ using UnityEngine;
 public class ItemRegistry : MonoBehaviour
 {
     public static ItemRegistry Instance;
-    [SerializeField] public List<ItemOld> Items;
-    private Dictionary<string, ItemOld> Registry = new Dictionary<string, ItemOld>();
+    [SerializeField] public List<ItemData> Items;
+    private Dictionary<string, ItemData> Registry = new Dictionary<string, ItemData>();
 
     void Awake()
     {
@@ -14,16 +14,16 @@ public class ItemRegistry : MonoBehaviour
 
     void Start()
     {
-        foreach (ItemOld item in Items)
+        foreach (ItemData item in Items)
         {
-            Registry.Add(item.Name, item);
+            Registry.Add(item.itemName, item);
         }
     }
 
-    public ItemOld GetItemData(string name)
+    public ItemData GetItemData(string name)
     {
         Debug.Log(name);
-        Registry.TryGetValue(name, out ItemOld item);
+        Registry.TryGetValue(name, out ItemData item);
         return item;
     }
 }

@@ -12,19 +12,21 @@ public class PlayerInventory : MonoBehaviour
         public GameObject obj;
     }
 
-    public List<GameObject> inventory;
-    public List<HotbarUI> hotbar = new List<HotbarUI>();
-    private int inventIndex = 0;
-    private GameObject activeItem;
+    public struct ItemEntry
+    {
+        public ItemData data;
+        public int quantity;
+    }
 
-    [SerializeField] private GameObject hotbarUI;
     [SerializeField] private Animator uiAnim;
-
     [SerializeField] private Menu[] menus;
     private Dictionary<string, GameObject> inventoryMenus = new Dictionary<string, GameObject>();
     private GameObject currentMenu;
 
     private bool inventoryOpen = false;
+
+    private List<ItemEntry> tools = new List<ItemEntry>();
+    [SerializeField] private GameObject InventoryCard;
 
     void Awake()
     {
@@ -40,47 +42,31 @@ public class PlayerInventory : MonoBehaviour
 
     void Start()
     {
-        activeItem = inventory[0];
-
-        for (int i = 0; i < inventory.Count; i++)
-        {
-            GameObject item = inventory[i];
-            HotbarUI ui = Instantiate(hotbarUI, CanvasManager.Canvas.transform).GetComponent<HotbarUI>();
-            ui.AssignItem(item.GetComponent<ItemOld>());
-            ui.gameObject.GetComponent<RectTransform>().anchoredPosition += new Vector2(200f * (i - (inventory.Count - 1f) / 2f), (i == 0) ? 50f : 0f);
-            hotbar.Add(ui);
-        }
-        
-        SetInventoryItem(0);
+        ItemEntry trowel;
+        trowel.data = ItemRegistry.Instance.GetItemData("trowel");
+        trowel.quantity = 1;
+        tools.Add(trowel);
+        UpdateInventoryUI();
     }
 
-
-
-    public ItemOld GetActiveItem()
+    private void UpdateInventoryUI()
     {
-        return activeItem.GetComponent<ItemOld>();
+
+    }
+
+    public Item GetActiveItem()
+    {
+        return null;
     }
 
     public void SetInventoryItem(int position)
     {
-        activeItem.SetActive(false);
-        hotbar[inventIndex].gameObject.GetComponent<RectTransform>().anchoredPosition -= new Vector2(0f, 70f);
-
-        activeItem = inventory[position];
-        activeItem.SetActive(true);
-        hotbar[position].gameObject.GetComponent<RectTransform>().anchoredPosition += new Vector2(0f, 70f);
-
-
-        inventIndex = position;
+        
     }
 
     public void ChangeInventoryItem(int delta)
     {
-        int position = inventIndex + delta;
-        if (position >= inventory.Count) position = 0;
-        else if (position < 0) position = inventory.Count - 1;
-
-        SetInventoryItem(position);
+        
     }
 
     public void ToggleInventory()
