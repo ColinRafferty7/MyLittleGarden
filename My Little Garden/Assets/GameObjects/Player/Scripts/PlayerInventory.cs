@@ -1,57 +1,105 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 using UnityEngine.UI;
+
+public class ItemEntry
+    {
+        public ItemData data;
+        public int quantity;
+    }
 
 public class PlayerInventory : MonoBehaviour
 {
     [Serializable]
     public struct Menu
     {
-        public string name;
+        public ItemCategory category;
         public GameObject obj;
     }
 
-    public struct ItemEntry
-    {
-        public ItemData data;
-        public int quantity;
-    }
-
     [SerializeField] private Animator uiAnim;
-    [SerializeField] private Menu[] menus;
-    private Dictionary<string, GameObject> inventoryMenus = new Dictionary<string, GameObject>();
-    private GameObject currentMenu;
+    [SerializeField] private Menu[] tabs;
+    private Dictionary<ItemCategory, GameObject> inventoryTabs = new Dictionary<ItemCategory, GameObject>();
+    private GameObject currentTab;
 
     private bool inventoryOpen = false;
 
-    private List<ItemEntry> tools = new List<ItemEntry>();
+    private Dictionary<string, ItemEntry> inventory = new Dictionary<string, ItemEntry>();
+    private Dictionary<string, InventoryCardUI> inventoryCards = new Dictionary<string, InventoryCardUI>();
+
     [SerializeField] private GameObject InventoryCard;
 
     void Awake()
     {
-        foreach (Menu menu in menus)
+        foreach (Menu menu in tabs)
         {
-            inventoryMenus.Add(menu.name, menu.obj);
+            inventoryTabs.Add(menu.category, menu.obj);
             menu.obj.SetActive(false);
         }
 
-        currentMenu = inventoryMenus["Seeds"];
-        currentMenu.SetActive(true);
+        currentTab = inventoryTabs[ItemCategory.Seed];
+        currentTab.SetActive(true);
     }
 
-    void Start()
+    void Update()
     {
-        ItemEntry trowel;
-        trowel.data = ItemRegistry.Instance.GetItemData("trowel");
-        trowel.quantity = 1;
-        tools.Add(trowel);
-        UpdateInventoryUI();
+        if (Input.GetKeyDown(KeyCode.I))
+        {
+            int random = UnityEngine.Random.Range(0, 5);
+            switch (random)
+            {
+                case 0:
+                    AddItemToInventory(ItemRegistry.Instance.GetItemData("tomato_seed"));
+                    break;
+                case 1:
+                    AddItemToInventory(ItemRegistry.Instance.GetItemData("cucumber_seed"));
+                    break;
+                case 2:
+                    AddItemToInventory(ItemRegistry.Instance.GetItemData("test1"));
+                    break;
+                case 3:
+                    AddItemToInventory(ItemRegistry.Instance.GetItemData("test2"));
+                    break;
+                case 4:
+                    AddItemToInventory(ItemRegistry.Instance.GetItemData("test3"));
+                    break;
+            }
+                
+        }
     }
 
-    private void UpdateInventoryUI()
+    public void AddItemToInventory(ItemData item)
     {
+        if (inventory.TryGetValue(item.id, out ItemEntry itemEntry))
+        {
+            itemEntry.quantity++;
+            Debug.Log($"Increasing Quantity To: {itemEntry.quantity}");
+            UpdateInventoryCard(itemEntry);
+        }
+        else
+        {
+            ItemEntry entry = new ItemEntry();
+            entry.data = item;
+            entry.quantity = 1;
+            inventory.Add(entry.data.id, entry);
+            Debug.Log("Creating new Seed Entry");
+            CreateInventoryCard(entry);
+        }
+    }
 
+    private void UpdateInventoryCard(ItemEntry entry)
+    {
+        inventoryCards[entry.data.id].SetQuantity(entry.quantity);
+    }
+
+    private void CreateInventoryCard(ItemEntry entry)
+    {
+        InventoryCardUI card = Instantiate(InventoryCard, inventoryTabs[entry.data.category].transform).GetComponent<InventoryCardUI>();
+        inventoryCards.Add(entry.data.id, card);
+        card.SetPosition(inventory.Count(item => item.Value.data.category == entry.data.category));
+        card.SetItemEntry(entry);
     }
 
     public Item GetActiveItem()
@@ -83,10 +131,11 @@ public class PlayerInventory : MonoBehaviour
         }
     }
 
-    public void SwitchMenu(string name)
+    public void SwitchMenu(int val)
     {
-        currentMenu.SetActive(false);
-        currentMenu = inventoryMenus[name];
-        currentMenu.SetActive(true);
+        ItemCategory category = (ItemCategory) val;
+        currentTab.SetActive(false);
+        currentTab = inventoryTabs[category];
+        currentTab.SetActive(true);
     }
 }

@@ -36,6 +36,7 @@ public class TaskManager : MonoBehaviour
     {
         if (index >= ResearchTasks.Count) return;
         GameObject uiObject = Instantiate(TaskObject, CanvasManager.Canvas.transform);
+        uiObject.transform.SetAsFirstSibling();
         currentTask = uiObject.GetComponent<TaskUI>();
         currentTask.AssignTask(ResearchTasks[index]);
     }

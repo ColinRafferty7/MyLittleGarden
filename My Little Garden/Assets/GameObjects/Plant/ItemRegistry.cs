@@ -16,14 +16,13 @@ public class ItemRegistry : MonoBehaviour
     {
         foreach (ItemData item in Items)
         {
-            Registry.Add(item.itemName, item);
+            Registry.Add(item.id, item);
         }
     }
 
-    public ItemData GetItemData(string name)
+    public ItemData GetItemData(string id)
     {
-        Debug.Log(name);
-        Registry.TryGetValue(name, out ItemData item);
+        Registry.TryGetValue(id, out ItemData item);
         return item;
     }
 }

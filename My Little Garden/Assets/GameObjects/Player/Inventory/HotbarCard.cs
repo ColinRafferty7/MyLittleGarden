@@ -2,14 +2,14 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-public class HotbarUI : MonoBehaviour
+public class HotbarCard : MonoBehaviour
 {
     [SerializeField] private GameObject uiObject;
     [SerializeField] private TextMeshProUGUI itemName;
     [SerializeField] private Image image;
-    private ItemOld item;
+    private ItemEntry item;
 
-    public void AssignItem(ItemOld item)
+    public void SetItemEntry(ItemEntry item)
     {
         this.item = item;
         UpdateUI();
@@ -17,7 +17,7 @@ public class HotbarUI : MonoBehaviour
 
     public void UpdateUI()
     {
-        itemName.text = item.Name;
-        image.sprite = item.Icon;
+        itemName.text = item.data.itemName;
+        image.sprite = item.data.icon;
     }
 }

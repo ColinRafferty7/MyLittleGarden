@@ -4,20 +4,41 @@ using UnityEngine.UI;
 
 public enum ItemCategory
 {
-    Tool,
     Seed,
     Harvest,
     Soil,
-    Placeable
+    Utility
 }
 
-[CreateAssetMenu(menuName = "Item/Base")]
 public class ItemData : ScriptableObject
 {
     public string id;
     public string itemName;
+    public ItemCategory category;
     public Sprite icon;
     public GameObject model;
-    public ItemCategory category;
-    public bool stackable;
+}
+
+[CreateAssetMenu(menuName = "Item/Seed")]
+public class SeedData : ItemData
+{
+    public GameObject plant;
+}
+
+[CreateAssetMenu(menuName = "Item/Harvest")]
+public class HarvestData : ItemData
+{
+    public int sellAmount;
+}
+
+[CreateAssetMenu(menuName = "Item/Soil")]
+public class SoilData : ItemData
+{
+
+}
+
+[CreateAssetMenu(menuName = "Item/Utility")]
+public class UtilityData : ItemData
+{
+    public GameObject structure;
 }
