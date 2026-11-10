@@ -2,8 +2,9 @@ using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.EventSystems;
 
-public class InventoryCardUI : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHandler
+public class InventoryCardUI : MonoBehaviour
 {
+    private PlayerInventory inventory;
     public ItemEntry entry;
     public Image image;
     public Text quantity;
@@ -34,24 +35,13 @@ public class InventoryCardUI : MonoBehaviour, IBeginDragHandler, IDragHandler, I
         quantity.text = $"{amount}";
     }    
 
-    public void SetPosition(int pos)
+    public void SetInventory(PlayerInventory inventory)
     {
-        gameObject.GetComponent<RectTransform>().anchoredPosition = new Vector2(20 + (120 * ((pos - 1) % 4)), -20 - (120 * ((pos - 1) / 4)));
+        this.inventory = inventory;
     }
 
-    public void OnBeginDrag(PointerEventData eventData)
+    public void AddToHotbar()
     {
-        startPos = rect.anchoredPosition;
-        transform.SetAsLastSibling();
-    }
-
-    public void OnDrag(PointerEventData eventData)
-    {
-        rect.anchoredPosition += eventData.delta;
-    }
-
-    public void OnEndDrag(PointerEventData eventData)
-    {
-        if (eventData.pointerEnter.GetComponent<HotbarBox>() == null) rect.anchoredPosition = startPos;
+        inventory.CreateHotbarCard(entry);
     }
 }

@@ -5,10 +5,11 @@ using UnityEngine;
 using UnityEngine.UI;
 
 public class ItemEntry
-    {
-        public ItemData data;
-        public int quantity;
-    }
+{
+    public ItemData data;
+    public int quantity;
+    public bool inHotbar;
+}
 
 public class PlayerInventory : MonoBehaviour
 {
@@ -29,7 +30,7 @@ public class PlayerInventory : MonoBehaviour
     private Dictionary<string, ItemEntry> inventory = new Dictionary<string, ItemEntry>();
     private Dictionary<string, InventoryCardUI> inventoryCards = new Dictionary<string, InventoryCardUI>();
 
-    [SerializeField] private GameObject InventoryCard;
+    [SerializeField] private GameObject InventoryCard, Hotbar_Card, Hotbar;
 
     void Awake()
     {
@@ -66,7 +67,6 @@ public class PlayerInventory : MonoBehaviour
                     AddItemToInventory(ItemRegistry.Instance.GetItemData("test3"));
                     break;
             }
-                
         }
     }
 
@@ -98,8 +98,18 @@ public class PlayerInventory : MonoBehaviour
     {
         InventoryCardUI card = Instantiate(InventoryCard, inventoryTabs[entry.data.category].transform).GetComponent<InventoryCardUI>();
         inventoryCards.Add(entry.data.id, card);
-        card.SetPosition(inventory.Count(item => item.Value.data.category == entry.data.category));
         card.SetItemEntry(entry);
+        card.SetInventory(this);
+    }
+
+    public void CreateHotbarCard(ItemEntry entry)
+    {
+        if (entry.inHotbar) return;
+
+        HotbarCard card = Instantiate(Hotbar_Card, Hotbar.transform).GetComponent<HotbarCard>();
+        card.SetItemEntry(entry);
+
+        entry.inHotbar = true;
     }
 
     public Item GetActiveItem()

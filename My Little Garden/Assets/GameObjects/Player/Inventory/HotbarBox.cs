@@ -11,6 +11,7 @@ public class HotbarBox : MonoBehaviour, IDropHandler
         GameObject itemObject = Instantiate(Card, transform);
         HotbarCard hotbarCard = itemObject.GetComponent<HotbarCard>();
         hotbarCard.SetItemEntry(inventCard.entry);
+        Destroy(inventCard.gameObject);
         Debug.Log("Dropped In Inventory");
     }
 }

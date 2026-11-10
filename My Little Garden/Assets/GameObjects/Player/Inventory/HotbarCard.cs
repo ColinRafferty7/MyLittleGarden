@@ -1,5 +1,6 @@
 using TMPro;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
 public class HotbarCard : MonoBehaviour
@@ -7,17 +8,31 @@ public class HotbarCard : MonoBehaviour
     [SerializeField] private GameObject uiObject;
     [SerializeField] private TextMeshProUGUI itemName;
     [SerializeField] private Image image;
-    private ItemEntry item;
+    public ItemEntry entry;
+
+    private Vector2 startPos;
+    private RectTransform rect;
+
+    void Awake()
+    {
+        rect = gameObject.GetComponent<RectTransform>();
+    }
 
     public void SetItemEntry(ItemEntry item)
     {
-        this.item = item;
+        this.entry = item;
         UpdateUI();
     }
 
     public void UpdateUI()
     {
-        itemName.text = item.data.itemName;
-        image.sprite = item.data.icon;
+        itemName.text = entry.data.itemName;
+        image.sprite = entry.data.icon;
+    }
+
+    public void DestoryCard()
+    {
+        entry.inHotbar = false;
+        Destroy(gameObject);
     }
 }
