@@ -4,6 +4,7 @@ using UnityEngine.UI;
 
 public enum ItemCategory
 {
+    Tool,
     Seed,
     Harvest,
     Soil,
@@ -17,6 +18,15 @@ public class ItemData : ScriptableObject
     public ItemCategory category;
     public Sprite icon;
     public GameObject model;
+}
+
+[CreateAssetMenu(menuName = "Item/Tool")]
+public class ToolData : ItemData
+{
+    public MonoBehaviour GetTool()
+    {
+        return model.GetComponent<MonoBehaviour>();
+    }
 }
 
 [CreateAssetMenu(menuName = "Item/Seed")]

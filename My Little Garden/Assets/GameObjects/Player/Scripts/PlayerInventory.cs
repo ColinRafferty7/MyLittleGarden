@@ -29,6 +29,8 @@ public class PlayerInventory : MonoBehaviour
 
     private Dictionary<string, ItemEntry> inventory = new Dictionary<string, ItemEntry>();
     private Dictionary<string, InventoryCardUI> inventoryCards = new Dictionary<string, InventoryCardUI>();
+    [SerializeField] private HotbarCard[] hotbarCards = new HotbarCard[6];
+    private HotbarCard activeHotbarCard = null;
 
     [SerializeField] private GameObject InventoryCard, Hotbar_Card, Hotbar;
 
@@ -40,7 +42,7 @@ public class PlayerInventory : MonoBehaviour
             menu.obj.SetActive(false);
         }
 
-        currentTab = inventoryTabs[ItemCategory.Seed];
+        currentTab = inventoryTabs[ItemCategory.Tool];
         currentTab.SetActive(true);
     }
 
@@ -48,25 +50,7 @@ public class PlayerInventory : MonoBehaviour
     {
         if (Input.GetKeyDown(KeyCode.I))
         {
-            int random = UnityEngine.Random.Range(0, 5);
-            switch (random)
-            {
-                case 0:
-                    AddItemToInventory(ItemRegistry.Instance.GetItemData("tomato_seed"));
-                    break;
-                case 1:
-                    AddItemToInventory(ItemRegistry.Instance.GetItemData("cucumber_seed"));
-                    break;
-                case 2:
-                    AddItemToInventory(ItemRegistry.Instance.GetItemData("test1"));
-                    break;
-                case 3:
-                    AddItemToInventory(ItemRegistry.Instance.GetItemData("test2"));
-                    break;
-                case 4:
-                    AddItemToInventory(ItemRegistry.Instance.GetItemData("test3"));
-                    break;
-            }
+            AddItemToInventory(ItemRegistry.Instance.GetRandomItem());
         }
     }
 
@@ -102,13 +86,16 @@ public class PlayerInventory : MonoBehaviour
         card.SetInventory(this);
     }
 
-    public void CreateHotbarCard(ItemEntry entry)
+    public void AddToHotbar(ItemEntry entry)
     {
         if (entry.inHotbar) return;
 
-        HotbarCard card = Instantiate(Hotbar_Card, Hotbar.transform).GetComponent<HotbarCard>();
-        card.SetItemEntry(entry);
+        HotbarCard card = hotbarCards.FirstOrDefault(card => !card.gameObject.activeSelf);
+        if (!card) return;
 
+        card.SetItemEntry(entry);
+        card.transform.SetAsLastSibling();
+        card.gameObject.SetActive(true);
         entry.inHotbar = true;
     }
 
@@ -119,7 +106,10 @@ public class PlayerInventory : MonoBehaviour
 
     public void SetInventoryItem(int position)
     {
-        
+        if (activeHotbarCard) activeHotbarCard.DeselectItem();
+        int index = hotbarCards.Length - (position) + hotbarCards.Count(item => item.gameObject.activeSelf);
+        activeHotbarCard = Hotbar.transform.GetChild(index).gameObject.GetComponent<HotbarCard>();
+        activeHotbarCard.SelectItem();
     }
 
     public void ChangeInventoryItem(int delta)

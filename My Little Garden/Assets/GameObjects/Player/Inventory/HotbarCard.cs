@@ -30,9 +30,19 @@ public class HotbarCard : MonoBehaviour
         image.sprite = entry.data.icon;
     }
 
-    public void DestoryCard()
+    public void RemoveCard()
     {
         entry.inHotbar = false;
-        Destroy(gameObject);
+        gameObject.SetActive(false);
+    }
+
+    public void SelectItem()
+    {
+        rect.localScale *= 1.2f;
+    }
+
+    public void DeselectItem()
+    {
+        rect.localScale /= 1.2f;
     }
 }

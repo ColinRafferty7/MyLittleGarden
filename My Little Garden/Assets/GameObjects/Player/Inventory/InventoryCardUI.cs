@@ -8,6 +8,7 @@ public class InventoryCardUI : MonoBehaviour
     public ItemEntry entry;
     public Image image;
     public Text quantity;
+    public GameObject circle;
 
     private bool drag = false;
     private Vector2 startPos;
@@ -23,6 +24,7 @@ public class InventoryCardUI : MonoBehaviour
         entry = item;
         UpdateIcon(item.data);
         SetQuantity(item.quantity);
+        if (entry.data.category == ItemCategory.Tool) circle.SetActive(false);
     }
 
     public void UpdateIcon(ItemData data)
@@ -32,6 +34,7 @@ public class InventoryCardUI : MonoBehaviour
 
     public void SetQuantity(int amount)
     {
+        if (entry.data.category == ItemCategory.Tool) return;
         quantity.text = $"{amount}";
     }    
 
@@ -42,6 +45,6 @@ public class InventoryCardUI : MonoBehaviour
 
     public void AddToHotbar()
     {
-        inventory.CreateHotbarCard(entry);
+        inventory.AddToHotbar(entry);
     }
 }

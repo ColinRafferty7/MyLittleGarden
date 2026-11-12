@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SeedData
   id: test1
   itemName: Test 1
-  category: 1
+  category: 2
   icon: {fileID: 21300000, guid: e2b29714be8784e4f85936e1f1fbf6b1, type: 3}
   model: {fileID: 0}
   plant: {fileID: 0}

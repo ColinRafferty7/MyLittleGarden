@@ -215,7 +215,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 4813235657807080270}
         m_TargetAssemblyTypeName: HotbarCard, Assembly-CSharp
-        m_MethodName: DestoryCard
+        m_MethodName: RemoveCard
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}

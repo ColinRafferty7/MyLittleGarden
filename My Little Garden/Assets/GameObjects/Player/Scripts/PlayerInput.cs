@@ -80,15 +80,15 @@ public class PlayerInput : MonoBehaviour
     {
         if (Input.GetKeyDown(KeyCode.Alpha1))
         {
-            inventory.SetInventoryItem(0);
+            inventory.SetInventoryItem(1);
         }
         if (Input.GetKeyDown(KeyCode.Alpha2))
         {
-            inventory.SetInventoryItem(1);
+            inventory.SetInventoryItem(2);
         }
         if (Input.GetKeyDown(KeyCode.Alpha3))
         {
-            inventory.SetInventoryItem(2);
+            inventory.SetInventoryItem(3);
         }
 
         if (Input.mouseScrollDelta.y > 0f)

@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 public class ItemRegistry : MonoBehaviour
@@ -24,5 +25,10 @@ public class ItemRegistry : MonoBehaviour
     {
         Registry.TryGetValue(id, out ItemData item);
         return item;
+    }
+
+    public ItemData GetRandomItem()
+    {
+        return Registry.ElementAt(Random.Range(0, Registry.Count)).Value;
     }
 }

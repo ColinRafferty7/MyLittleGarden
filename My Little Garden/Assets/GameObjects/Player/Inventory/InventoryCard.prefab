@@ -93,6 +93,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::InventoryCardUI
   image: {fileID: 47241858387567481}
   quantity: {fileID: 3884727159899490909}
+  circle: {fileID: 3765434947203024557}
 --- !u!114 &6348424745839794951
 MonoBehaviour:
   m_ObjectHideFlags: 0
