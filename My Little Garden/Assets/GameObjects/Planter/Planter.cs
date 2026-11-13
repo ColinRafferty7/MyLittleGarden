@@ -47,18 +47,23 @@ public class Planter : MonoBehaviour, IInteractive
         }
     }
 
-    public void Interact(Item item)
+    public void Interact(ItemData item)
     {
         switch (item)
         {
-            case Seed seed:
+            case SeedData seed:
                 PlantSeed(seed);
                 break;
-            case WateringCan water:
-                WaterSoil();
-                break;
-            case Trowel trowel:
-                DigHole();
+            case ToolData tool:
+                switch (tool.id)
+                {
+                    case "watering_can":
+                        WaterSoil();
+                        break;
+                    case "trowel":
+                        DigHole();
+                        break;
+                }
                 break;
             default:
                 return;
@@ -67,13 +72,13 @@ public class Planter : MonoBehaviour, IInteractive
         
     }
 
-    private void PlantSeed(Seed seed)
+    private void PlantSeed(SeedData seed)
     {
         if (CurrentPlant != null || state != State.Dug) return;
 
         TaskManager.Instance.TaskUpdate(TaskType.UseTool, PlantType.Tomato, ItemType.Seed);
 
-        GameObject plant = Instantiate(seed.PlantPrefab, transform);
+        GameObject plant = Instantiate(seed.plant, transform);
         plant.transform.position += Vector3.up * 0.15f;
         CurrentPlant = plant.GetComponent<Plant>();
         CurrentPlant.AssignPlanter(this);

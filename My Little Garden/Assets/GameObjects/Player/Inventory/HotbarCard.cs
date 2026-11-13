@@ -34,6 +34,8 @@ public class HotbarCard : MonoBehaviour
     {
         entry.inHotbar = false;
         gameObject.SetActive(false);
+        transform.SetAsFirstSibling();
+        DeselectItem();
     }
 
     public void SelectItem()

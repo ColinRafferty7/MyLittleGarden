@@ -4,5 +4,5 @@ public interface IInteractive
 {
     void View();
     void Unview();
-    void Interact(Item item);
+    void Interact(ItemData item);
 }

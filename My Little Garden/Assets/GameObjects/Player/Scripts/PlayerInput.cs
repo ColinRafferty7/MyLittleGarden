@@ -90,6 +90,18 @@ public class PlayerInput : MonoBehaviour
         {
             inventory.SetInventoryItem(3);
         }
+        if (Input.GetKeyDown(KeyCode.Alpha4))
+        {
+            inventory.SetInventoryItem(4);
+        }
+        if (Input.GetKeyDown(KeyCode.Alpha5))
+        {
+            inventory.SetInventoryItem(5);
+        }
+        if (Input.GetKeyDown(KeyCode.Alpha6))
+        {
+            inventory.SetInventoryItem(6);
+        }
 
         if (Input.mouseScrollDelta.y > 0f)
         {

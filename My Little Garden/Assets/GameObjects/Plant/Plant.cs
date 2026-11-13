@@ -158,7 +158,7 @@ public class Plant : MonoBehaviour, IInteractive
         if (moistureUI != null) moistureUI.SetActive(false);
     }
 
-    public void Interact(Item item)
+    public void Interact(ItemData item)
     {
         if ((int) growthStage > 1)
         {
@@ -166,7 +166,7 @@ public class Plant : MonoBehaviour, IInteractive
             return;
         }
 
-        if (item is WateringCan)
+        if (item.id == "watering_can")
         {
             planter.Interact(item);
             return;

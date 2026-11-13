@@ -96,19 +96,26 @@ public class PlayerInventory : MonoBehaviour
         card.SetItemEntry(entry);
         card.transform.SetAsLastSibling();
         card.gameObject.SetActive(true);
+        if (hotbarCards.Count(item => item.gameObject.activeSelf) == 1)
+        {
+            activeHotbarCard = card;
+            activeHotbarCard.SelectItem();
+        }
         entry.inHotbar = true;
     }
 
-    public Item GetActiveItem()
+    public ItemData GetActiveItem()
     {
-        return null;
+        return activeHotbarCard.entry.data;
     }
 
     public void SetInventoryItem(int position)
     {
-        if (activeHotbarCard) activeHotbarCard.DeselectItem();
-        int index = hotbarCards.Length - (position) + hotbarCards.Count(item => item.gameObject.activeSelf);
-        activeHotbarCard = Hotbar.transform.GetChild(index).gameObject.GetComponent<HotbarCard>();
+        int start = hotbarCards.Length - hotbarCards.Count(item => item.gameObject.activeSelf);
+        HotbarCard buffer = Hotbar.transform.GetChild(start + (position - 1)).gameObject.GetComponent<HotbarCard>();
+        if (buffer == activeHotbarCard) return;
+        activeHotbarCard.DeselectItem();
+        activeHotbarCard = buffer;
         activeHotbarCard.SelectItem();
     }
 
