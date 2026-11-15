@@ -31,8 +31,11 @@ public class PlayerInventory : MonoBehaviour
     private Dictionary<string, InventoryCardUI> inventoryCards = new Dictionary<string, InventoryCardUI>();
     [SerializeField] private HotbarCard[] hotbarCards = new HotbarCard[6];
     private HotbarCard activeHotbarCard = null;
+    private GameObject activeItemModel;
 
     [SerializeField] private GameObject InventoryCard, Hotbar_Card, Hotbar;
+
+    [SerializeField] private GameObject Moveables;
 
     void Awake()
     {
@@ -106,7 +109,12 @@ public class PlayerInventory : MonoBehaviour
 
     public ItemData GetActiveItem()
     {
-        return activeHotbarCard.entry.data;
+        ItemData activeItem = activeHotbarCard.entry.data;
+        if (activeItem.category == ItemCategory.Tool)
+        {
+            activeItemModel.GetComponent<Tool>().Use();
+        }
+        return activeItem;
     }
 
     public void SetInventoryItem(int position)
@@ -115,8 +123,10 @@ public class PlayerInventory : MonoBehaviour
         HotbarCard buffer = Hotbar.transform.GetChild(start + (position - 1)).gameObject.GetComponent<HotbarCard>();
         if (buffer == activeHotbarCard) return;
         activeHotbarCard.DeselectItem();
+        Destroy(activeItemModel);
         activeHotbarCard = buffer;
         activeHotbarCard.SelectItem();
+        activeItemModel = Instantiate(activeHotbarCard.entry.data.model, Moveables.transform);
     }
 
     public void ChangeInventoryItem(int delta)

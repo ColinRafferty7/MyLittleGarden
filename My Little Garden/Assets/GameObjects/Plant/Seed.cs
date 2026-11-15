@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class Seed : Item
+public class Seed : Tool
 {
     public GameObject PlantPrefab;
 }

@@ -23,9 +23,9 @@ public class ItemData : ScriptableObject
 [CreateAssetMenu(menuName = "Item/Tool")]
 public class ToolData : ItemData
 {
-    public MonoBehaviour GetTool()
+    public Tool GetTool()
     {
-        return model.GetComponent<MonoBehaviour>();
+        return model.GetComponent<MonoBehaviour>() as Tool;
     }
 }
 

@@ -1227,37 +1227,6 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 210619010}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
---- !u!1 &227462819
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 227462820}
-  m_Layer: 0
-  m_Name: Trowel
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &227462820
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 227462819}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 20.95753, y: -4.53211, z: 8.57114}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &233533264
 GameObject:
   m_ObjectHideFlags: 0
@@ -1789,7 +1758,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0.5067862, y: 0, z: 0, w: 0.86207175}
   m_LocalPosition: {x: 3.25, y: 6.03, z: -2.382}
-  m_LocalScale: {x: 6, y: 5.12, z: 0.25}
+  m_LocalScale: {x: 5.99, y: 5.12, z: 0.25}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 40469697}
@@ -1901,7 +1870,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -6.5, y: 2.25, z: 0}
-  m_LocalScale: {x: 0.25, y: 4.5, z: 9}
+  m_LocalScale: {x: 0.25, y: 4.49, z: 8.99}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 384829800}
@@ -2469,7 +2438,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -3.25, y: 2.25, z: -4.5}
-  m_LocalScale: {x: 6, y: 4.5, z: 0.25}
+  m_LocalScale: {x: 5.99, y: 4.49, z: 0.25}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 384829800}
@@ -2933,7 +2902,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 8a240fbb63adb01448c5f9acc2cfee88, type: 3}
       propertyPath: m_LocalScale.y
-      value: 2
+      value: 1.99
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 8a240fbb63adb01448c5f9acc2cfee88, type: 3}
       propertyPath: m_LocalScale.z
@@ -4398,7 +4367,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0.5067862, y: 0, z: 0, w: 0.86207175}
   m_LocalPosition: {x: -3.25, y: 6.03, z: -2.382}
-  m_LocalScale: {x: 6, y: 5.12, z: 0.25}
+  m_LocalScale: {x: 5.99, y: 5.12, z: 0.25}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 40469697}
@@ -5062,7 +5031,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -3.25, y: 2.25, z: 4.5}
-  m_LocalScale: {x: 6, y: 4.5, z: 0.25}
+  m_LocalScale: {x: 5.99, y: 4.49, z: 0.25}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 384829800}
@@ -7028,7 +6997,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: b521ff9f97ca6274eb9cc514f98351f2, type: 2}
+  - {fileID: 2100000, guid: cd867344e46cf6d4a995f839163080e6, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -7276,7 +7245,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -0.5067862, y: 0, z: 0, w: 0.86207175}
   m_LocalPosition: {x: 3.25, y: 6.03, z: 2.382}
-  m_LocalScale: {x: 6, y: 5.12, z: 0.35}
+  m_LocalScale: {x: 5.99, y: 5.12, z: 0.35}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 40469697}
@@ -8639,7 +8608,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 3.25, y: 2.25, z: 4.5}
-  m_LocalScale: {x: 6, y: 4.5, z: 0.25}
+  m_LocalScale: {x: 5.99, y: 4.49, z: 0.25}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 384829800}
@@ -10936,7 +10905,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 3.25, y: 2.25, z: -4.5}
-  m_LocalScale: {x: 6, y: 4.5, z: 0.25}
+  m_LocalScale: {x: 5.99, y: 4.49, z: 0.25}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 384829800}
@@ -11145,7 +11114,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 8a240fbb63adb01448c5f9acc2cfee88, type: 3}
       propertyPath: m_LocalScale.y
-      value: 2
+      value: 1.99
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 8a240fbb63adb01448c5f9acc2cfee88, type: 3}
       propertyPath: m_LocalScale.z
@@ -12142,7 +12111,8 @@ PrefabInstance:
     - {fileID: 7687906272285229748, guid: dd5f80ca3315e3742bc7b25b1414d65a, type: 3}
     - {fileID: 8406480738425475134, guid: dd5f80ca3315e3742bc7b25b1414d65a, type: 3}
     - {fileID: 2659460757909384123, guid: dd5f80ca3315e3742bc7b25b1414d65a, type: 3}
-    m_RemovedGameObjects: []
+    m_RemovedGameObjects:
+    - {fileID: 9142457286307724917, guid: dd5f80ca3315e3742bc7b25b1414d65a, type: 3}
     m_AddedGameObjects: []
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 7822772184845382967, guid: dd5f80ca3315e3742bc7b25b1414d65a, type: 3}
@@ -12181,7 +12151,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -0.5067862, y: 0, z: 0, w: 0.86207175}
   m_LocalPosition: {x: -3.25, y: 6.03, z: 2.382}
-  m_LocalScale: {x: 6, y: 5.12, z: 0.35}
+  m_LocalScale: {x: 5.99, y: 5.12, z: 0.35}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 40469697}
@@ -12408,8 +12378,8 @@ MonoBehaviour:
   Range: 0
   sun: {fileID: 2069686654}
   maxSunIntensity: 1.5
-  dayLengthMinutes: 3
-  timeOfDay: 8.02
+  dayLengthMinutes: 24
+  timeOfDay: 8
   dayColor: {r: 1, g: 0.95, b: 0.8, a: 1}
   nightColor: {r: 0.2, g: 0.25, b: 0.4, a: 1}
   Skybox: {fileID: 2100000, guid: dd5f0316b5a9ed74ead087cab596e5c8, type: 2}
@@ -12828,4 +12798,3 @@ SceneRoots:
   - {fileID: 1154418732}
   - {fileID: 1365501340}
   - {fileID: 1926523591}
-  - {fileID: 227462820}
