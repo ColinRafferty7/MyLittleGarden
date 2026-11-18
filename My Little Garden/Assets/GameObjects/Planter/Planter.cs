@@ -13,6 +13,7 @@ public class Planter : MonoBehaviour, IInteractive
     private Plant CurrentPlant;
     private State state;
     private int moisture = 50;
+    [SerializeField] private GameObject flatSoil, dugSoil, moundSoil;
     [SerializeField] private List<Renderer> renderers;
     [SerializeField] private Color DrySoil;
     [SerializeField] private Color WetSoil;
@@ -79,10 +80,11 @@ public class Planter : MonoBehaviour, IInteractive
         TaskManager.Instance.TaskUpdate(TaskType.UseTool, PlantType.Tomato, ItemType.Seed);
 
         GameObject plant = Instantiate(seed.plant, transform);
-        plant.transform.position += Vector3.up * 0.15f;
+        plant.transform.position += Vector3.up * 0.25f;
         CurrentPlant = plant.GetComponent<Plant>();
         CurrentPlant.AssignPlanter(this);
-        SoilSpot.transform.position += Vector3.up * 0.1f;
+        dugSoil.SetActive(false);
+        moundSoil.SetActive(true);
         state = State.Planted;
     }
 
@@ -113,7 +115,8 @@ public class Planter : MonoBehaviour, IInteractive
 
         TaskManager.Instance.TaskUpdate(TaskType.UseTool, PlantType.NULL, ItemType.Trowel);
 
-        SoilSpot.transform.position -= Vector3.up * 0.05f;
+        flatSoil.SetActive(false);
+        dugSoil.SetActive(true);
 
         state = State.Dug;
     }
@@ -121,7 +124,8 @@ public class Planter : MonoBehaviour, IInteractive
     public void PlantHarvested()
     {
         CurrentPlant = null;
-        SoilSpot.transform.position -= Vector3.up * 0.05f;
+        moundSoil.SetActive(false);
+        flatSoil.SetActive(true);
         state = State.Empty;
     }
 }

@@ -8,6 +8,15 @@ public enum PlantType
     NULL,
     Tomato,
     Cucumber,
+    Beet,
+    Potato,
+    Carrot,
+    Onion,
+    Squash,
+    Garlic,
+    Eggplant,
+    Mushroom,
+    Pumpkin
 }
 
 [System.Serializable]
@@ -62,6 +71,8 @@ public class Plant : MonoBehaviour, IInteractive
     private Planter planter;
 
     [SerializeField] private int price;
+
+    private Room room;
     
     void Start()
     {
@@ -69,6 +80,7 @@ public class Plant : MonoBehaviour, IInteractive
         moistureUI.SetActive(false);
         plantUI = moistureUI.GetComponent<PlantUI>();
         plantUI.SetPlanter(planter);
+        InitializeRoom();
     }
 
     void Update()
@@ -186,5 +198,25 @@ public class Plant : MonoBehaviour, IInteractive
     public void AssignPlanter(Planter planter)
     {
         this.planter = planter;
+    }
+
+    public void InitializeRoom()
+    {
+        Collider[] colliders = Physics.OverlapSphere(
+            transform.position,
+            0.1f
+        );
+
+        foreach (Collider collider in colliders)
+        {
+            Room room = collider.GetComponent<Room>();
+
+            if (room != null)
+            {
+                Debug.Log($"Room Detected: {room.GetTemperature()}");
+                this.room = room;
+                break;
+            }
+        }
     }
 }

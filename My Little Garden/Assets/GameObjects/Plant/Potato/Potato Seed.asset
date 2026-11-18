@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 0}
+  m_Name: Potato Seed
+  m_EditorClassIdentifier: Assembly-CSharp::SeedData
+  id: potato_seed
+  itemName: Potato Seed
+  category: 1
+  icon: {fileID: 21300000, guid: e2b29714be8784e4f85936e1f1fbf6b1, type: 3}
+  model: {fileID: 919132149155446097, guid: e46a45f3761f9b64f8b305c165e47d9e, type: 3}
+  plant: {fileID: 8638727169038189176, guid: 46352518a5e9418458c0eb7775955e43, type: 3}

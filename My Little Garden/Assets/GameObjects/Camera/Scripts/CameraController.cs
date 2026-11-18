@@ -5,7 +5,7 @@ public class CameraController : MonoBehaviour
     [SerializeField] private Transform target;
     [SerializeField] private float sensitivity;
 
-    private Vector3 offset = new Vector3(0f, 0.4f, 0f);
+    private Vector3 offset = new Vector3(0f, 0.25f, 0f);
 
     void Awake()
     {
@@ -22,7 +22,7 @@ public class CameraController : MonoBehaviour
 
     public IInteractive GetInteraction()
     {
-        if (Physics.Raycast(target.position, target.forward, out RaycastHit hit, 2f))
+        if (Physics.Raycast(target.position + offset, target.forward, out RaycastHit hit, 2f))
         {
             if (hit.collider.gameObject.TryGetComponent<IInteractive>(out var interactive))
             {
