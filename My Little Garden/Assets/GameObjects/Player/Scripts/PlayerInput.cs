@@ -13,6 +13,7 @@ public class PlayerInput : MonoBehaviour
 
     [SerializeField] private CameraController camera;
     [SerializeField] private PlayerInteraction playerInteraction;
+    [SerializeField] private Journal journal;
     private PlayerInventory inventory;
     private InputState state = InputState.Overworld;
 
@@ -44,15 +45,42 @@ public class PlayerInput : MonoBehaviour
             switch (state)
             {
                 case InputState.Overworld:
-                    state = InputState.Menu;
-                    Cursor.lockState = CursorLockMode.Confined;
+                    SwitchState(InputState.Menu);
                     movement.PassInput(new Vector2(0f, 0f));
                     break;
                 case InputState.Menu:
-                    state = InputState.Overworld;
-                    Cursor.lockState = CursorLockMode.Locked;
+                    SwitchState(InputState.Overworld);
                     break;
             }
+        }
+
+        if (Input.GetKeyDown(KeyCode.J))
+        {
+            journal.ToggleJournal();
+            switch (state)
+            {
+                case InputState.Overworld:
+                    SwitchState(InputState.Menu);
+                    movement.PassInput(new Vector2(0f, 0f));
+                    break;
+                case InputState.Menu:
+                    SwitchState(InputState.Overworld);
+                    break;
+            }
+        }
+    }
+
+    private void SwitchState(InputState state)
+    {
+        this.state = state;
+        switch (state)
+        {
+            case InputState.Overworld:
+                Cursor.lockState = CursorLockMode.Locked;
+                break;
+            case InputState.Menu:
+                Cursor.lockState = CursorLockMode.Confined;
+                break;
         }
     }
 
