@@ -1,4 +1,5 @@
 using UnityEngine;
+using TMPro;
 using UnityEngine.UI;
 using UnityEngine.EventSystems;
 
@@ -7,7 +8,7 @@ public class InventoryCardUI : MonoBehaviour
     private PlayerInventory inventory;
     public ItemEntry entry;
     public Image image;
-    public Text quantity;
+    public TextMeshProUGUI quantity, name;
     public GameObject circle;
 
     private bool drag = false;
@@ -24,6 +25,7 @@ public class InventoryCardUI : MonoBehaviour
         entry = item;
         UpdateIcon(item.data);
         SetQuantity(item.quantity);
+        SetName(item.data);
         if (entry.data.category == ItemCategory.Tool) circle.SetActive(false);
     }
 
@@ -35,8 +37,13 @@ public class InventoryCardUI : MonoBehaviour
     public void SetQuantity(int amount)
     {
         if (entry.data.category == ItemCategory.Tool) return;
-        quantity.text = $"{amount}";
+        quantity.text = $"x{amount}";
     }    
+
+    public void SetName(ItemData data)
+    {
+        name.text = data.itemName;
+    }
 
     public void SetInventory(PlayerInventory inventory)
     {

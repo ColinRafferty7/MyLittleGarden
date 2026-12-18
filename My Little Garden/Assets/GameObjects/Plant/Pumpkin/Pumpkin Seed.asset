@@ -15,6 +15,6 @@ MonoBehaviour:
   id: pumpkin_seed
   itemName: Pumpkin Seed
   category: 1
-  icon: {fileID: 21300000, guid: e2b29714be8784e4f85936e1f1fbf6b1, type: 3}
+  icon: {fileID: 21300000, guid: 03eae57bbaf57394aabe26e52d32b07f, type: 3}
   model: {fileID: 919132149155446097, guid: e46a45f3761f9b64f8b305c165e47d9e, type: 3}
   plant: {fileID: 8638727169038189176, guid: 2d75c763b3e0e1d4f99493a4a7b5e2c1, type: 3}

@@ -71,6 +71,7 @@ public class Plant : MonoBehaviour, IInteractive
     private Planter planter;
 
     [SerializeField] private int price;
+    [SerializeField] private string plantID;
 
     private Room room;
     
@@ -153,8 +154,6 @@ public class Plant : MonoBehaviour, IInteractive
 
     public void ChangeGrowthStage(GrowthStage stage)
     {
-        if (stage == GrowthStage.Ripe) TaskManager.Instance.TaskUpdate(TaskType.Grow, plantType);
-
         growthStage = stage;
         Destroy(CurrentStageObj);
         CurrentStageObj = Instantiate(plantStages[(int)stage].model, transform);
@@ -162,6 +161,7 @@ public class Plant : MonoBehaviour, IInteractive
 
     public void View()
     {
+        GameEvents.OnCheckPlantHealth(new EventData("", plantID));
         moistureUI.SetActive(true);
     }
 
@@ -187,9 +187,6 @@ public class Plant : MonoBehaviour, IInteractive
 
     private void Harvest()
     {
-        TaskManager.Instance.TaskUpdate(TaskType.Harvest, plantType);
-        PlayerTokens.Instance.UpdateTokenCount(price);
-
         planter.PlantHarvested();
         Destroy(moistureUI);
         Destroy(this.gameObject);

@@ -77,8 +77,6 @@ public class Planter : MonoBehaviour, IInteractive
     {
         if (CurrentPlant != null || state != State.Dug) return;
 
-        TaskManager.Instance.TaskUpdate(TaskType.UseTool, PlantType.Tomato, ItemType.Seed);
-
         GameObject plant = Instantiate(seed.plant, transform);
         plant.transform.position += Vector3.up * 0.25f;
         CurrentPlant = plant.GetComponent<Plant>();
@@ -86,13 +84,15 @@ public class Planter : MonoBehaviour, IInteractive
         dugSoil.SetActive(false);
         moundSoil.SetActive(true);
         state = State.Planted;
+
+        GameEvents.OnPlantSeed(new EventData(seed.id, seed.id));
     }
 
     private void WaterSoil()
     {
-        TaskManager.Instance.TaskUpdate(TaskType.UseTool, PlantType.NULL, ItemType.WateringCan);
-
         UpdateMoisture(20);
+
+        GameEvents.OnUseTool(new EventData("watering_can", ""));
     }
 
     private void UpdateMoisture(int val)
@@ -113,7 +113,7 @@ public class Planter : MonoBehaviour, IInteractive
     {
         if (CurrentPlant != null || state != State.Empty) return;
 
-        TaskManager.Instance.TaskUpdate(TaskType.UseTool, PlantType.NULL, ItemType.Trowel);
+        GameEvents.OnUseTool(new EventData("trowel", ""));
 
         flatSoil.SetActive(false);
         dugSoil.SetActive(true);

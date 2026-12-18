@@ -13,16 +13,8 @@ public class ItemEntry
 
 public class PlayerInventory : MonoBehaviour
 {
-    [Serializable]
-    public struct Menu
-    {
-        public ItemCategory category;
-        public GameObject obj;
-    }
-
     [SerializeField] private Animator uiAnim;
-    [SerializeField] private Menu[] tabs;
-    private Dictionary<ItemCategory, GameObject> inventoryTabs = new Dictionary<ItemCategory, GameObject>();
+    [SerializeField] private List<InventoryTab> inventoryTabs = new List<InventoryTab>();
     private GameObject currentTab;
 
     private bool inventoryOpen = false;
@@ -37,18 +29,6 @@ public class PlayerInventory : MonoBehaviour
 
     [SerializeField] private GameObject Moveables;
 
-    void Awake()
-    {
-        foreach (Menu menu in tabs)
-        {
-            inventoryTabs.Add(menu.category, menu.obj);
-            menu.obj.SetActive(false);
-        }
-
-        currentTab = inventoryTabs[ItemCategory.Tool];
-        currentTab.SetActive(true);
-    }
-
     void Update()
     {
         if (Input.GetKeyDown(KeyCode.I))
@@ -62,7 +42,6 @@ public class PlayerInventory : MonoBehaviour
         if (inventory.TryGetValue(item.id, out ItemEntry itemEntry))
         {
             itemEntry.quantity++;
-            Debug.Log($"Increasing Quantity To: {itemEntry.quantity}");
             UpdateInventoryCard(itemEntry);
         }
         else
@@ -71,7 +50,6 @@ public class PlayerInventory : MonoBehaviour
             entry.data = item;
             entry.quantity = 1;
             inventory.Add(entry.data.id, entry);
-            Debug.Log("Creating new Seed Entry");
             CreateInventoryCard(entry);
         }
     }
@@ -83,7 +61,7 @@ public class PlayerInventory : MonoBehaviour
 
     private void CreateInventoryCard(ItemEntry entry)
     {
-        InventoryCardUI card = Instantiate(InventoryCard, inventoryTabs[entry.data.category].transform).GetComponent<InventoryCardUI>();
+        InventoryCardUI card = Instantiate(InventoryCard, inventoryTabs.FirstOrDefault(tab => tab.GetCategory() == entry.data.category).GetMenu()).GetComponent<InventoryCardUI>();
         inventoryCards.Add(entry.data.id, card);
         card.SetItemEntry(entry);
         card.SetInventory(this);
@@ -146,13 +124,5 @@ public class PlayerInventory : MonoBehaviour
             uiAnim.SetTrigger("Open");
             inventoryOpen = true;
         }
-    }
-
-    public void SwitchMenu(int val)
-    {
-        ItemCategory category = (ItemCategory) val;
-        currentTab.SetActive(false);
-        currentTab = inventoryTabs[category];
-        currentTab.SetActive(true);
     }
 }

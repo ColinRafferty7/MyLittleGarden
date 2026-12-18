@@ -63,6 +63,7 @@ MonoBehaviour:
   moistureUI: {fileID: 4841501013893582287, guid: 73ea4e7274180e64ba7f104e0fb0a999, type: 3}
   plantType: 7
   price: 4
+  plantID: Squash
 --- !u!65 &1730860935754436973
 BoxCollider:
   m_ObjectHideFlags: 0

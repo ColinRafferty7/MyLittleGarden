@@ -15,7 +15,6 @@ public class LightManager : MonoBehaviour
     public void RegisterLight(LightSource light)
     {
         lights.Add(light);
-        Debug.Log("Adding " + light.lightName);
     }
 
     public float GetTotalLight(Vector3 position)
